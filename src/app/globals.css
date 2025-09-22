@@ -3,6 +3,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #2563eb; /* Azul para botones y enlaces */
+  --primary-hover: #1d4ed8; /* Azul más oscuro para hover */
+  --secondary: #f3f4f6; /* Gris claro para fondos secundarios */
+  --border-color: #e5e7eb; /* Gris para bordes */
 }
 
 @theme inline {
@@ -16,11 +20,73 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --primary: #3b82f6; /* Azul claro para modo oscuro */
+    --primary-hover: #2563eb; /* Azul más oscuro para hover */
+    --secondary: #1f2937; /* Gris oscuro para fondos secundarios */
+    --border-color: #374151; /* Gris oscuro para bordes */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilo global para encabezados */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--foreground);
+  font-weight: bold;
+  margin: 0 0 1rem;
+}
+
+/* Estilo para enlaces */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* Estilo para botones */
+button {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.375rem; /* Bordes redondeados */
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Estilo para contenedores */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Estilo para tarjetas */
+.card {
+  background-color: var(--secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }

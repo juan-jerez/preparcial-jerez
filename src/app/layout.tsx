@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AutoresProvider } from "../context/AutoresContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +26,30 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-100 text-gray-800`}
       >
-        {children}
+        <AutoresProvider>
+          <div className="min-h-screen flex flex-col">
+            {/* Encabezado global */}
+            <header className="bg-blue-600 text-white py-4 shadow-md">
+              <div className="container mx-auto px-4">
+                <h1 className="text-2xl font-bold">Gestión de Autores</h1>
+              </div>
+            </header>
+
+            {/* Contenido principal */}
+            <main className="flex-grow container mx-auto px-4 py-6">
+              {children}
+            </main>
+
+            {/* Pie de página */}
+            <footer className="bg-gray-800 text-gray-300 py-4">
+              <div className="container mx-auto px-4 text-center">
+                <p>© 2025 Gestión de Autores. Todos los derechos reservados.</p>
+              </div>
+            </footer>
+          </div>
+        </AutoresProvider>
       </body>
     </html>
   );
